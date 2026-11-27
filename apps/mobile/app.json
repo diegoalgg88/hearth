@@ -11,7 +11,9 @@
   },
   "newArchEnabled": true,
   "jsEngine": "hermes",
-  "assetBundlePatterns": ["**/*"],
+  "assetBundlePatterns": [
+    "**/*"
+  ],
   "android": {
     "icon": "./assets/images/app-icon-android-legacy.png",
     "package": "com.binary.rewind.hearth",
@@ -46,16 +48,28 @@
     "supportsTablet": false,
     "bundleIdentifier": "com.binary.rewind.hearth",
     "infoPlist": {
-      "UIBackgroundModes": ["location", "fetch", "processing", "remote-notification"],
-      "LSApplicationQueriesSchemes": ["comgooglemaps"],
+      "UIBackgroundModes": [
+        "location",
+        "fetch",
+        "processing",
+        "remote-notification"
+      ],
+      "LSApplicationQueriesSchemes": [
+        "comgooglemaps"
+      ],
       "NSLocationWhenInUseUsageDescription": "Hearth shows your position to the circles you choose to share it with.",
       "NSLocationAlwaysAndWhenInUseUsageDescription": "Allow \"Always\" so your family can still see you when the app is closed. You can pause sharing at any time.",
       "NSCameraUsageDescription": "Scan a circle's invite QR code.",
-      "BGTaskSchedulerPermittedIdentifiers": ["com.binary.rewind.hearth.sync"],
+      "BGTaskSchedulerPermittedIdentifiers": [
+        "com.binary.rewind.hearth.sync"
+      ],
       "ITSAppUsesNonExemptEncryption": false,
       "NSLocationAlwaysUsageDescription": "Allow \"Always\" so your family can still see you when the app is closed. You can pause sharing at any time.",
       "NSLocalNetworkUsageDescription": "Hearth connects to the family server you specify, which may be on your home network.",
-      "NSBonjourServices": ["_http._tcp", "_https._tcp"],
+      "NSBonjourServices": [
+        "_http._tcp",
+        "_https._tcp"
+      ],
       "NSLocationDefaultAccuracyReduced": false,
       "NSMotionUsageDescription": "Hearth reads what your phone is already doing, so it knows whether you are moving without using your location. It also reads the barometer, which helps tell a real crash from an ordinary jolt."
     },
@@ -145,13 +159,11 @@
   "experiments": {
     "tsconfigPaths": true
   },
+  "owner": "diegoalgg88",
   "extra": {
-    "ignite": {
-      "version": "11.5.0"
-    },
+    "plainHttp": false,
     "eas": {
-      "projectId": "2b631a51-2e44-45a9-a848-20cc1b0e1c2f"
+      "projectId": "98a1e76a-cfef-4683-8ffa-5c616fc67541"
     }
-  },
-  "owner": "qureshi-dh"
+  }
 }
