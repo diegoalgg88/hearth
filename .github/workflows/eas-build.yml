@@ -55,10 +55,12 @@ jobs:
         run: npx pnpm@10.14.0 install --frozen-lockfile
         working-directory: ./apps/mobile
 
+      - name: Prebuild Android
+        run: npx pnpm@10.14.0 expo prebuild --platform android --no-install
+        working-directory: ./apps/mobile
+
       - name: Build Release APK
-        run: |
-          npx pnpm@10.14.0 --dir ./apps/mobile install --frozen-lockfile
-          ./gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a
+        run: ./gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a
         working-directory: ./apps/mobile/android
         env:
           GRADLE_OPTS: "-Xmx4g -Dorg.gradle.daemon=false -Dorg.gradle.parallel=true"
