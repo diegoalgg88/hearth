@@ -30,9 +30,12 @@ jobs:
           cache: 'pnpm'
 
       - name: Setup pnpm
-        run: npm install -g pnpm@10.14.0
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.14.0
 
-      - name: Setup Java
+      - name: Verify pnpm
+        run: pnpm --version
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -56,12 +59,12 @@ jobs:
             gradle-${{ runner.os }}-
 
       - name: Install dependencies
-        run: npx pnpm@10.14.0 install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
         working-directory: ./apps/mobile
 
       - name: Build Release APK
         run: |
-          npx pnpm@10.14.0 --dir ./apps/mobile install --frozen-lockfile
+          pnpm --dir ./apps/mobile install --frozen-lockfile
           ./gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a
         working-directory: ./apps/mobile/android
         env:
