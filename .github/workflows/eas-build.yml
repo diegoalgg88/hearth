@@ -29,9 +29,6 @@ jobs:
           node-version: '20'
           cache: 'pnpm'
 
-      - name: Setup pnpm
-        run: corepack enable pnpm && corepack prepare pnpm@10.14.0 --activate
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -56,12 +53,12 @@ jobs:
             gradle-${{ runner.os }}-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npx pnpm@10.14.0 install --frozen-lockfile
         working-directory: ./apps/mobile
 
       - name: Build Release APK
         run: |
-          pnpm --dir ./apps/mobile install --frozen-lockfile
+          npx pnpm@10.14.0 --dir ./apps/mobile install --frozen-lockfile
           ./gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a
         working-directory: ./apps/mobile/android
         env:
