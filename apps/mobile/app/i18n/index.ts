@@ -4,15 +4,16 @@ import i18n from "i18next"
 import { initReactI18next } from "react-i18next"
 import "intl-pluralrules"
 
-// v1 ships English only. Add a locale by creating `<tag>.ts` typed as
+// v1 ships English and Spanish. Add a locale by creating `<tag>.ts` typed as
 // `Translations` and registering it in `resources` below.
 import en, { Translations } from "./en"
+import es from "./es"
 
 const fallbackLocale = "en-US"
 
 const systemLocales = Localization.getLocales()
 
-const resources = { en }
+const resources = { en, es }
 const supportedTags = Object.keys(resources)
 
 // Device locale may be more specific and still match (e.g., en-US matches en)
