@@ -60,7 +60,9 @@ jobs:
         working-directory: ./apps/mobile
 
       - name: Build Release APK
-        run: ./gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
         working-directory: ./apps/mobile/android
         env:
           GRADLE_OPTS: "-Xmx4g -Dorg.gradle.daemon=false -Dorg.gradle.parallel=true"
