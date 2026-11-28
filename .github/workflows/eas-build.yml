@@ -58,7 +58,8 @@ jobs:
         run: |
           eas build --platform ${{ github.event.inputs.platform || 'android' }} \
             --profile ${{ github.event.inputs.profile || 'production:apk' }} \
-            --non-interactive --no-wait --clear-cache
+            --non-interactive --no-wait --clear-cache \
+            --package-manager pnpm@10.14.0
         working-directory: ./apps/mobile
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
